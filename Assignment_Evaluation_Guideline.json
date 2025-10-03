@@ -1,0 +1,94 @@
+Important points for the assignment Evaluation
+
+Task 1 ---->
+
+Summary of the code
+
+    The source URL is a directory listing (https://download.bls.gov). There are multiple directories present in the same.
+
+    1) The code is fetching the HTML response from the website and scraping the HTML using Beautiful Soup to find out all the file names. This can  be easily extended by taking user input. Currently, the code is dealing with only a specific endpoint.
+
+    2) The code then checks all the necessary steps that need to be taken to bring the S3 repo in sync with the website.
+    It is ensured by calculating three things:
+    
+    i) Detect files present on the website and absent from S3 -> Add operation from S3 service
+    ii) Detect files absent from the website and present in the S3 bucket -> Delete operation from S3 service
+    iii) Check the last updated tag to avoid unnecessary operations.
+
+    3) Carry out the operations to bring S3 in sync.
+
+Improvements possible (Steps that don’t make sense for the assignment but should be implemented once the complexity grows)
+
+    1) Taking user input for which directory one wants to scrape via API calls. This way the code can be more robust and reusable.
+
+    2) Adding proper logging to the code to handle any production-related bugs that may come up.
+
+    3) Using the aiobotocore library of Python to better handle async operations as the code complexity increases.
+
+    4) Creating pod-level variables so that no update in the code is required if there is some shift in endpoints.
+
+Task 2 ---->
+
+Summary of the code
+
+Calling the API (https://honolulu-api.datausa.io/...) and uploading the JSON to a dedicated S3 bucket.
+
+Improvements possible (Steps that don’t make sense for the assignment but should be implemented once the complexity grows)
+
+    1) Adding proper logging to the code to handle any production-related bugs that may come up.
+
+    2) Using the aiobotocore library of Python to better handle async operations as the code complexity increases.
+
+    3) Creating pod-level variables so that no update in the code is required if there is some shift in endpoints.
+
+Task 3 ---------->
+
+Summary of the code
+
+Load CSV and JSON datasets from the S3 URI and do the analysis mentioned in the task.
+
+Subtask 1 -> Using the dataframe from the population data API (Part 2), generate the mean and the standard deviation of the annual US population across the years [2013, 2018] inclusive.
+
+Subtask 2 -> For every series_id, find the best year.
+
+Subtask 3 -> Using both dataframes from Part 1 and Part 2, generate a report that will provide the value for series_id.
+
+Improvements possible (Steps that don’t make sense for the assignment but should be implemented once the complexity grows)
+
+    1) I am facing some version mismatch issues between Spark libraries and Hadoop, and because of that, my code is not running in Jupyter Notebook. 
+    Spark is unable to read the CSV file with an error message of being unable to convert "60s" into a number. This random error is not because of any problem
+    in the file. 
+
+    2) Creating pod-level variables so that no update in the code is required if there is some shift in the S3 URI.
+
+Task 4 ---------->
+
+Summary of the code
+
+    1) Creating Lambda functions for all the tasks and using EventBridge to create the cron jobs.
+
+    2) Creating an SQS queue to trigger the third Lambda for the analysis task.
+
+    3) There are dedicated Lambda functions available in each class.
+
+Improvements possible (Steps that don’t make sense for the assignment but should be implemented once the complexity grows)
+
+    1) I haven’t deployed any pipeline to AWS, so the code is a placeholder. This is my personal account on my credit card, and I am not sure of the cost around it.
+
+    2) Since I am not sure how to actually deploy a pipeline, I need to understand the code that can be attached to CDK and the code that cannot.
+
+    3) If some bug comes up, I may need to add logging to handle it.
+
+    4) Logging the results from Task 3 to some tool like CloudWatch, Datadog, or OpenSearch. I am not sure how this can be done or connected with some UI for a wider audience to see.
+
+General improvements in the code
+
+    1) I am not very updated with Python. There is a possibility of using better libraries that are more efficient or handle async operations in a better way.
+
+    2) HTTP calls made can also be handled asynchronously via an async client wherever required.
+
+    3) I haven’t done any deployment of the pipeline. It was all based on the learning I did in a short period of time. It is possible to make it more robust.
+
+    4) Since I just ran the code locally, I used environment variables for attaching the AWS credentials. Ideally, a proper way to handle them via creating IAM roles and policies is required.
+
+    5) Using some UI to present the analysis. It can also be extended to some other analysis. 
